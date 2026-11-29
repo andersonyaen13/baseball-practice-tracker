@@ -44,11 +44,10 @@ public class Main {
                             System.out.print(PracticeTracker.summary(tracker.getSessions()));
                             break;
                         case "4":
-                            String endText = read(scanner, "End date (YYYY-MM-DD): ");
-                            if (endText == null) {
+                            LocalDate end = readDate(scanner, "End date (YYYY-MM-DD): ");
+                            if (end == null) {
                                 return;
                             }
-                            LocalDate end = LocalDate.parse(endText);
                             System.out.println("Range: " + end.minusDays(6) + " through " + end);
                             System.out.print(PracticeTracker.summary(tracker.lastSevenDays(end)));
                             break;
@@ -80,15 +79,15 @@ public class Main {
 
     private static void addSession(Scanner scanner, PracticeTracker tracker, Path path)
             throws IOException {
-        String date = read(scanner, "Date (YYYY-MM-DD): ");
+        LocalDate date = readDate(scanner, "Date (YYYY-MM-DD): ");
         if (date == null) {
             return;
         }
-        String type = read(scanner, "Type (hitting/pitching/fielding/conditioning): ");
+        String type = readType(scanner);
         if (type == null) {
             return;
         }
-        String minutes = read(scanner, "Minutes: ");
+        Integer minutes = readMinutes(scanner);
         if (minutes == null) {
             return;
         }
@@ -96,14 +95,60 @@ public class Main {
         if (notes == null) {
             return;
         }
-        PracticeSession session = new PracticeSession(LocalDate.parse(date), type,
-                Integer.parseInt(minutes), notes);
+        PracticeSession session = new PracticeSession(date, type, minutes, notes);
         ArrayList<PracticeSession> updated = tracker.getSessions();
         updated.add(session);
         SessionFile.save(path, updated);
         // Only change memory after saving succeeds, so the file and tracker agree.
         tracker.add(session);
         System.out.println("Session saved.");
+    }
+
+    private static LocalDate readDate(Scanner scanner, String prompt) {
+        while (true) {
+            String input = read(scanner, prompt);
+            if (input == null) {
+                return null;
+            }
+            try {
+                return LocalDate.parse(input);
+            } catch (DateTimeException exception) {
+                System.out.println("Enter a real date in YYYY-MM-DD format.");
+            }
+        }
+    }
+
+    private static String readType(Scanner scanner) {
+        while (true) {
+            String input = read(scanner, "Type (hitting/pitching/fielding/conditioning): ");
+            if (input == null) {
+                return null;
+            }
+            for (int i = 0; i < PracticeSession.TYPES.length; i++) {
+                if (PracticeSession.TYPES[i].equalsIgnoreCase(input)) {
+                    return PracticeSession.TYPES[i];
+                }
+            }
+            System.out.println("Choose hitting, pitching, fielding, or conditioning.");
+        }
+    }
+
+    private static Integer readMinutes(Scanner scanner) {
+        while (true) {
+            String input = read(scanner, "Minutes: ");
+            if (input == null) {
+                return null;
+            }
+            try {
+                int minutes = Integer.parseInt(input);
+                if (minutes > 0) {
+                    return minutes;
+                }
+            } catch (NumberFormatException exception) {
+                // Invalid numbers and nonpositive values both need the same prompt.
+            }
+            System.out.println("Minutes must be a positive whole number.");
+        }
     }
 
     private static void showSessions(ArrayList<PracticeSession> sessions) {
