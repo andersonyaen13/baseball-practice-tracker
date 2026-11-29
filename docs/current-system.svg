@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">
+  <title>Baseball Practice Tracker current system</title>
+  <desc>The console menu validates sessions, calculates summaries, and saves changes to a local text file before updating memory. Deletion requires confirmation.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+  <rect width="960" height="640" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="480" y="38" font-size="24" font-weight="bold">Baseball Practice Tracker</text>
+    <g fill="white" stroke="#334155" stroke-width="2">
+      <rect x="300" y="65" width="360" height="65" rx="14"/>
+      <rect x="300" y="180" width="360" height="85" rx="12"/>
+      <rect x="30" y="330" width="265" height="100" rx="12"/>
+      <rect x="345" y="330" width="270" height="100" rx="12"/>
+      <rect x="665" y="330" width="265" height="100" rx="12"/>
+      <rect x="285" y="500" width="390" height="95" rx="12"/>
+    </g>
+    <text x="480" y="93" font-size="18">SessionFile.load: read saved records</text>
+    <text x="480" y="116" font-size="14">Missing file: empty list; invalid record: stop</text>
+    <text x="480" y="211" font-size="19" font-weight="bold">Main: console menu</text>
+    <text x="480" y="237" font-size="15">PracticeTracker: sessions in memory</text>
+    <text x="163" y="362" font-size="18" font-weight="bold">Add session</text>
+    <text x="163" y="388" font-size="15">PracticeSession validates</text>
+    <text x="163" y="410" font-size="15">date, type, minutes, notes</text>
+    <text x="480" y="362" font-size="18" font-weight="bold">View sessions / progress</text>
+    <text x="480" y="388" font-size="15">Date order, totals by skill</text>
+    <text x="480" y="410" font-size="15">Seven-day summary (inclusive)</text>
+    <text x="797" y="362" font-size="18" font-weight="bold">Delete session</text>
+    <text x="797" y="388" font-size="15">Select a numbered record</text>
+    <text x="797" y="410" font-size="15">Confirm yes before deleting</text>
+    <text x="480" y="529" font-size="18" font-weight="bold">SessionFile.save: local text storage</text>
+    <text x="480" y="553" font-size="15">Write temporary file, then replace data/sessions.txt</text>
+    <text x="480" y="576" font-size="15">Update memory only on success; return to menu</text>
+  </g>
+  <g fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M480 130 V180"/>
+    <path d="M380 265 V295 H163 V330"/>
+    <path d="M480 265 V330"/>
+    <path d="M580 265 V295 H797 V330"/>
+    <path d="M163 430 V548 H285"/>
+    <path d="M797 430 V548 H675"/>
+  </g>
+  <text x="480" y="465" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#334155">Views return to menu. Exit ends the program; EOF also exits safely.</text>
+</svg>

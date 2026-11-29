@@ -1,0 +1,4 @@
+2026-11-22|conditioning|15|Fictional example outside the sample week
+2026-11-23|hitting|30|Fictional tee-work example
+2026-11-25|fielding|20|Fictional ground-ball example
+2026-11-29|pitching|25|Fictional bullpen example
