@@ -26,7 +26,7 @@ public class Main {
         try (Scanner scanner = new Scanner(System.in)) {
             while (true) {
                 System.out.println("\n1. Add session\n2. View sessions\n3. View progress"
-                        + "\n4. Seven-day summary\n0. Exit");
+                        + "\n4. Seven-day summary\n5. Delete session\n0. Exit");
                 String choice = read(scanner, "Choose an option: ");
                 if (choice == null || choice.equals("0")) {
                     System.out.println("Goodbye!");
@@ -51,6 +51,9 @@ public class Main {
                             LocalDate end = LocalDate.parse(endText);
                             System.out.println("Range: " + end.minusDays(6) + " through " + end);
                             System.out.print(PracticeTracker.summary(tracker.lastSevenDays(end)));
+                            break;
+                        case "5":
+                            deleteSession(scanner, tracker, path);
                             break;
                         default:
                             System.out.println("Choose a listed menu option.");
@@ -110,5 +113,36 @@ public class Main {
         for (int i = 0; i < sessions.size(); i++) {
             System.out.println((i + 1) + ". " + sessions.get(i));
         }
+    }
+
+    private static void deleteSession(Scanner scanner, PracticeTracker tracker, Path path)
+            throws IOException {
+        ArrayList<PracticeSession> updated = tracker.getSessions();
+        showSessions(updated);
+        if (updated.isEmpty()) {
+            return;
+        }
+        String number = read(scanner, "Session number to delete (0 cancels): ");
+        if (number == null) {
+            return;
+        }
+        int index = Integer.parseInt(number) - 1;
+        if (index == -1) {
+            System.out.println("Deletion cancelled.");
+            return;
+        }
+        if (index < 0 || index >= updated.size()) {
+            System.out.println("Choose a session number from the displayed list.");
+            return;
+        }
+        String confirmation = read(scanner, "Delete " + updated.get(index) + "? (yes/no): ");
+        if (!"yes".equalsIgnoreCase(confirmation)) {
+            System.out.println("Deletion cancelled.");
+            return;
+        }
+        updated.remove(index);
+        SessionFile.save(path, updated);
+        tracker.replaceSessions(updated);
+        System.out.println("Session deleted and saved.");
     }
 }

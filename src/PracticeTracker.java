@@ -15,6 +15,12 @@ public class PracticeTracker {
         sessions.add(session);
     }
 
+    /** Replaces memory only after the caller has saved the proposed change. */
+    public void replaceSessions(List<PracticeSession> updated) {
+        sessions.clear();
+        sessions.addAll(updated);
+    }
+
     /** Returns a copy so callers cannot accidentally change the stored list. */
     public ArrayList<PracticeSession> getSessions() {
         ArrayList<PracticeSession> sorted = new ArrayList<>(sessions);
