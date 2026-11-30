@@ -124,12 +124,14 @@ Storage format: date|type|minutes|notes, one record per line. Notes cannot conta
 - [ ] Edit an existing session.
 - [ ] Set weekly practice goals.
 - [ ] Add optional performance measures such as hits and at-bats.
-- [ ] Record and link the student video walkthrough.
+- [x] Record and link the student video walkthrough.
 
 ## Demo
 
-The required student-recorded 3–4 minute walkthrough has not been recorded or linked yet. [Walkthrough preparation](docs/walkthrough-preparation.md) lists the demonstration steps and concepts to explain. Add the public or unlisted video URL here after recording it.
+[Watch/download the student video walkthrough](https://github.com/andersonyaen13/baseball-practice-tracker/releases/tag/v1.0.0) (3 minutes 21 seconds). Open the release and select **CS_193_proj.mov** under Assets to download and watch the original recording.
+
+[Direct video download](https://github.com/andersonyaen13/baseball-practice-tracker/releases/download/v1.0.0/CS_193_proj.mov). The full-quality recording is 161 MB and is hosted as a release asset to keep it out of the source history.
 
 ## Development and AI Assistance
 
-The original planning and diagram commits are retained. The implementation and regression checks were added with substantial OpenAI Codex assistance on November 29, 2026, including code generation, testing, documentation, and the deletion feature branch. The new commits reflect work performed that day; they do not represent several weeks of implementation. The student still needs to review, understand, and explain the code and record their own demonstration. No video or final assignment submission was made by the assistant.
+The original planning and diagram commits are retained. The implementation and regression checks were added with substantial OpenAI Codex assistance on November 29, 2026, including code generation, testing, documentation, and the deletion feature branch. The new commits reflect work performed that day; they do not represent several weeks of implementation. The student recorded the linked video walkthrough. The student remains responsible for understanding and explaining the implementation. No final assignment submission was made by the assistant.
